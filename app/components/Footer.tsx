@@ -14,7 +14,7 @@ export const Footer: React.FC = () => {
               Assumption Audit
             </p>
             <p className="text-xs text-zinc-500 mt-1 dark:text-zinc-400">
-              LRN_SCI 309: Situating Making, Accessibility, and Disability
+              LRN_SCI 309-0/COMP_SCI 311-0: Inclusive Making
             </p>
             <p className="text-[11px] text-zinc-400 mt-0.5">
               School of Education and Social Policy (SESP) • Northwestern University
@@ -38,7 +38,7 @@ export const Footer: React.FC = () => {
         </div>
 
         <div className="mt-8 border-t border-purple-100/50 pt-4 text-center text-[10px] text-zinc-400 dark:border-purple-950/10 dark:text-zinc-500">
-          <p>© {new Date().getFullYear()} Northwestern University. Built for LRN_SCI 309 to promote inclusive, accessible making practices globally and nationally.</p>
+          <p>© {new Date().getFullYear()} Northwestern University. Built for LRN_SCI 309-0/COMP_SCI 311-0 to promote inclusive and accessible making practices.</p>
           <p className="mt-1">Designed with accessibility as a priority (WCAG 2.1 AAA Contrast & Screen Reader Compatible).</p>
         </div>
       </div>

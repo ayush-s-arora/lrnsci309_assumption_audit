@@ -42,7 +42,7 @@ export const Header: React.FC = () => {
               </span>
             </div>
             <span className="text-[10px] font-medium uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
-              LRN_SCI 309 • Northwestern
+              LRN_SCI 309-0/COMP_SCI 311-0 • Northwestern University
             </span>
           </Link>
         </div>

@@ -40,7 +40,7 @@ export default function Home() {
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-purple-400 opacity-75"></span>
               <span className="relative inline-flex rounded-full h-2 w-2 bg-nu-purple dark:bg-purple-400"></span>
             </span>
-            Northwestern University • School of Education & Social Policy
+            Northwestern University
           </div>
 
           {/* Main Title Header */}
@@ -55,7 +55,7 @@ export default function Home() {
 
           {/* Subtitle */}
           <p className="text-xl font-bold tracking-wide text-zinc-600 sm:text-2xl dark:text-zinc-300">
-            LRN_SCI 309
+            LRN_SCI 309-0/COMP_SCI 311-0
           </p>
 
           <p className="mx-auto max-w-xl text-base leading-relaxed text-zinc-700 dark:text-zinc-300 sm:text-lg">
@@ -128,7 +128,7 @@ export default function Home() {
                 Situating Making, Accessibility, and Disability
               </h3>
               <p className="text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed">
-                Analyze what we historical count as "making," how disability intersects with creative spaces, and whose makerspaces we validate.
+                {/* Analyze what we historical count as "making," how disability intersects with creative spaces, and whose makerspaces we validate. */}
               </p>
             </div>
 
@@ -164,7 +164,7 @@ export default function Home() {
                 Assistive Tech, Accessibility, and Making
               </h3>
               <p className="text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed">
-                Investigate the opportunities and systemic challenges presented by assistive technology in makerspaces and community design labs.
+                {/* Investigate the opportunities and systemic challenges presented by assistive technology in makerspaces and community design labs. */}
               </p>
             </div>
 
@@ -200,7 +200,7 @@ export default function Home() {
                 Innovations in Accessible Making
               </h3>
               <p className="text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed">
-                Discover modern co-design methods, DIY tactile graphics, open hardware tools, and future trends of inclusive making.
+                {/* Discover modern co-design methods, DIY tactile graphics, open hardware tools, and future trends of inclusive making. */}
               </p>
             </div>
 
