@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
+
 export default function SituatingMaking() {
   const [scrollProgress, setScrollProgress] = useState(0);
 
@@ -41,14 +42,12 @@ export default function SituatingMaking() {
       return;
     }
     setQuizSubmitted(true);
-    if (selectedAnswer === 2) {
-      setQuizFeedback("Correct! Debbie Chachra argues that glorifying physical 'making' over-values extraction and construction while de-valuing 'care-work' (education, healthcare, maintenance) which is essential to society.");
+    if (selectedAnswer === 1) {
+      setQuizFeedback("Correct! The linear 'mild-to-severe' model incorrectly assumes that an individual's support requirements drop or climb uniformly across all life areas, when real functional profiles fluctuate independently by task and environment.");
     } else {
-      setQuizFeedback("Not quite. Consider what kind of labor (physical fabrication vs. care-giving/maintenance) is highlighted when we only praise 'making'. Try again!");
+      setQuizFeedback("Not quite. Consider how a simple one-dimensional scale treats a person's body as a static checklist instead of looking at environmental interactions. Try again!");
     }
   };
-
-
 
   return (
     <div className="relative min-h-screen pb-24 bg-dot-pattern">
@@ -83,130 +82,197 @@ export default function SituatingMaking() {
             <span className="inline-block rounded-full bg-rose-50 px-3 py-1 text-xs font-bold text-accent-pink dark:bg-rose-950/20">
               Module 01 • Social Foundations
             </span>
-
           </div>
           <h1 className="mt-4 text-3xl font-black tracking-tight text-zinc-950 dark:text-white sm:text-4xl md:text-5xl">
             Situating Making, Accessibility, and Disability
           </h1>
           <p className="mt-4 text-lg text-zinc-500 dark:text-zinc-400">
-            How do history, culture, and power shapes who we design for, who gets to call themselves a "maker," and how we conceptualize disability?
+            Critical background parameters: Deconstructing medical labels and structural barriers to prepare for inclusive workspace design.
           </p>
         </div>
 
         {/* Main Content Columns */}
         <div className="mt-12 space-y-12">
-          {/* Section 1: Course Readings & Theoretical Framework */}
-          <section className="space-y-6" aria-labelledby="sec-readings">
-            <h2 id="sec-readings" className="text-2xl font-bold text-zinc-950 dark:text-white">
-              1. Reading Foundations
+          
+          {/* Section 0: Priming the Module (Background Context) */}
+          <section className="space-y-6" aria-labelledby="sec-briefing">
+            <h2 id="sec-briefing" className="text-2xl font-bold text-zinc-950 dark:text-white">
+              0. Analytical Background: Deconstructing the Disability Concept
             </h2>
             <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed text-sm">
-              Scholarly reviews challenge us to look beyond the "hype" of makerspaces and examine who is excluded by default. Take a look at these foundational arguments:
+              Before you access the following material, you must first challenge common institutional assumptions regarding how disability operates.
             </p>
 
-            <div className="grid gap-6 md:grid-cols-2">
-              <div className="rounded-2xl border border-zinc-100 bg-white p-6 dark:border-purple-950/20 dark:bg-zinc-900 shadow-sm">
-                <div className="flex items-center gap-2 mb-3">
-                  <span className="text-xs font-extrabold uppercase px-2 py-0.5 rounded bg-rose-50 text-accent-pink dark:bg-rose-950/20">
-                    Chachra (2015)
-                  </span>
-                  <span className="text-[10px] text-zinc-400">Essay</span>
-                </div>
-                <h3 className="font-bold text-zinc-900 dark:text-white text-sm">"Why I am Not a Maker"</h3>
-                <blockquote className="mt-2 text-xs italic text-zinc-500 border-l-2 border-accent-pink pl-2 py-0.5 dark:text-zinc-400">
-                  "By describing the things we make as the only valuable output, we de-value care, maintenance, teaching, and community building."
-                </blockquote>
-                <p className="mt-3 text-xs text-zinc-600 dark:text-zinc-400">
-                  Chachra argues that the "maker" identity is gendered and class-coded, centering construction and ignoring the critical maintenance labor that keeps societies functional.
+            <div className="space-y-4">
+              {/* Concept 1: The Identity vs Medical Condition Tension */}
+              <div className="rounded-xl border border-zinc-200/60 bg-zinc-50/50 p-5 dark:border-zinc-800 dark:bg-zinc-900/40">
+                <h3 className="text-sm font-bold text-zinc-900 dark:text-white flex items-center gap-2">
+                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-zinc-900 text-[10px] font-bold text-white dark:bg-zinc-800">A</span>
+                  The Tension Between Identity and Medical Diagnosis
+                </h3>
+                <p className="mt-2 text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                  A major point of confusion for design engineers is treating disability exclusively as a clinical diagnosis or medical anomaly to fix. Critical access studies show that disability functions simultaneously as a political identity and a shared cultural history. When designers treat a user strictly as a clinical patient, they overlook the community structures, social networks, and peer-led learning styles that disabled creators bring into collaborative environments.
                 </p>
+                {/* Section-Specific Citation */}
+                <div className="mt-3 border-t border-zinc-200 pt-2 dark:border-zinc-700">
+                  <p className="text-[10px] text-zinc-400 italic">
+                    <strong>Source:</strong> Disability Wisdom Consulting. (2019). Is Disability a Spectrum?. <em>Disability Wisdom Blog</em>. Available at: <a href="https://www.disabilitywisdom.com/2019/11/22/is-disability-a-spectrum/" target="_blank" rel="noopener noreferrer" className="text-accent-pink underline">https://www.disabilitywisdom.com/2019/11/22/is-disability-a-spectrum/</a>
+                  </p>
+                </div>
               </div>
 
-              <div className="rounded-2xl border border-zinc-100 bg-white p-6 dark:border-purple-950/20 dark:bg-zinc-900 shadow-sm">
-                <div className="flex items-center gap-2 mb-3">
-                  <span className="text-xs font-extrabold uppercase px-2 py-0.5 rounded bg-purple-50 text-nu-purple dark:bg-purple-950/20">
-                    Hamraie (2017)
-                  </span>
-                  <span className="text-[10px] text-zinc-400">Book Citation</span>
-                </div>
-                <h3 className="font-bold text-zinc-900 dark:text-white text-sm">Building Access: Universal Design</h3>
-                <blockquote className="mt-2 text-xs italic text-zinc-500 border-l-2 border-nu-purple pl-2 py-0.5 dark:text-zinc-400">
-                  "Epistemic activism challenges spaces designed for a 'normate' user template and calls for relational care."
-                </blockquote>
-                <p className="mt-3 text-xs text-zinc-600 dark:text-zinc-400">
-                  Hamraie traces how military standards defined "normal" bodies, and how disabled activists redefined architectures of public spaces by making their own modifications.
+              {/* Concept 2: The Multivariate Reality vs Linear Spectrum Fallacy */}
+              <div className="rounded-xl border border-zinc-200/60 bg-zinc-50/50 p-5 dark:border-zinc-800 dark:bg-zinc-900/40">
+                <h3 className="text-sm font-bold text-zinc-900 dark:text-white flex items-center gap-2">
+                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-zinc-900 text-[10px] font-bold text-white dark:bg-zinc-800">B</span>
+                  The Multi-Dimensional Model vs. The Linear Fallacy
+                </h3>
+                <p className="mt-2 text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                  Institutional systems often utilize a linear spectrum model—ranking individuals along a basic line from &quot;mild&quot; to &quot;severe&quot; limitations. This approach introduces structural design errors. Human capacities do not scale on a single gradient. An individual may experience high environmental barriers in fine motor planning while remaining entirely unaffected in cognitive processing or audio navigation. Viewing access profiles as a multi-variate field helps designers create flexible tools instead of broad, ineffective accommodations.
                 </p>
+                {/* Section-Specific Citation */}
+                <div className="mt-3 border-t border-zinc-200 pt-2 dark:border-zinc-700">
+                  <p className="text-[10px] text-zinc-400 italic">
+                    <strong>Source:</strong> Disability Wisdom Consulting. (2019). Is Disability a Spectrum?. <em>Disability Wisdom Blog</em>. Available at: <a href="https://www.disabilitywisdom.com/2019/11/22/is-disability-a-spectrum/" target="_blank" rel="noopener noreferrer" className="text-accent-pink underline">https://www.disabilitywisdom.com/2019/11/22/is-disability-a-spectrum/</a>
+                  </p>
+                </div>
+              </div>
+
+              {/* Concept 3: The Threat of the Mild Label */}
+              <div className="rounded-xl border border-zinc-200/60 bg-zinc-50/50 p-5 dark:border-zinc-800 dark:bg-zinc-900/40">
+                <h3 className="text-sm font-bold text-zinc-900 dark:text-white flex items-center gap-2">
+                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-zinc-900 text-[10px] font-bold text-white dark:bg-zinc-800">C</span>
+                  The Threat of Gatekeeping and the &quot;Mild&quot; Classification
+                </h3>
+                <p className="mt-2 text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                  Applying reductive classifications carries significant real-world risks. When an individual&apos;s condition is labeled as &quot;mild,&quot; institutions frequently use that label to justify gatekeeping—denying access to assistive technology, workspace modifications, or legal accommodations. This approach ignores how small, unaddressed obstacles stack up over time, creating severe exhaustion and exclusion for a creator navigating a poorly configured studio environment.
+                </p>
+                {/* Section-Specific Citation */}
+                <div className="mt-3 border-t border-zinc-200 pt-2 dark:border-zinc-700">
+                  <p className="text-[10px] text-zinc-400 italic">
+                    <strong>Source:</strong> Disability Wisdom Consulting. (2019). Is Disability a Spectrum?. <em>Disability Wisdom Blog</em>. Available at: <a href="https://www.disabilitywisdom.com/2019/11/22/is-disability-a-spectrum/" target="_blank" rel="noopener noreferrer" className="text-accent-pink underline">https://www.disabilitywisdom.com/2019/11/22/is-disability-a-spectrum/</a>
+                  </p>
+                </div>
+              </div>
+
+              {/* Concept 4: The Critique of Inspiration Porn */}
+              <div className="rounded-xl border border-zinc-200/60 bg-zinc-50/50 p-5 dark:border-zinc-800 dark:bg-zinc-900/40">
+                <h3 className="text-sm font-bold text-zinc-900 dark:text-white flex items-center gap-2">
+                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-zinc-900 text-[10px] font-bold text-white dark:bg-zinc-800">D</span>
+                  The Critique of &quot;Inspiration Porn&quot; and the Social Model
+                </h3>
+                <p className="mt-2 text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                  A major barrier to authentic accessibility is the objectification of disabled people to inspire non-disabled people. This phenomenon reduces complex individuals to motivational symbols while ignoring the actual social, physical, and environmental barriers that exclude them. True inclusion requires a shift toward the social model of disability—realizing that people are disabled by local design failures (such as stairs or inaccessible software) rather than their bodies.
+                </p>
+                {/* Section-Specific Citation */}
+                <div className="mt-3 border-t border-zinc-200 pt-2 dark:border-zinc-700">
+                  <p className="text-[10px] text-zinc-400 italic">
+                    <strong>Source:</strong> Young, S. (2014). I&apos;m not your inspiration, thank you very much. <em>TEDxSydney</em>. Available at: <a href="https://www.ted.com/talks/stella_young_i_m_not_your_inspiration_thank_you_very_much" target="_blank" rel="noopener noreferrer" className="text-accent-pink underline">https://www.ted.com/talks/stella_young_i_m_not_your_inspiration_thank_you_very_much</a>
+                  </p>
+                </div>
               </div>
             </div>
           </section>
 
-          {/* Section 2: Case Study / Interactive Activity */}
-          <section className="space-y-6" aria-labelledby="sec-activity">
-            <h2 id="sec-activity" className="text-2xl font-bold text-zinc-950 dark:text-white">
-              2. Interactive Activity: Barrier Mapping
+          {/* Section 1: Academic Literature Embeds */}
+          <section className="space-y-6" aria-labelledby="sec-media">
+            <h2 id="sec-media" className="text-2xl font-bold text-zinc-950 dark:text-white">
+              1. Required Literature & Media: Architectural & Curricular Frameworks
             </h2>
             <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed text-sm">
-              Below is a virtual representation of a standard community makerspace. Click on different zones to explore potential accessibility barriers.
+              Now that you have reviewed the core analytical aspects of disability, examine how researchers map the expansion of digital fabrication spaces and student-centered learning structures.
             </p>
 
-            <div className="rounded-2xl border border-zinc-200 bg-zinc-100 p-4 dark:border-zinc-800 dark:bg-zinc-900/50">
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                {/* Zone A */}
-                <button
-                  onClick={() => alert("Barrier 1: Tool Stations are usually 36-40 inches high, making them inaccessible for wheelchair users. Most 3D printers and laser cutters don't have screen reader controls or audio feedback.")}
-                  className="flex flex-col items-center justify-center p-6 bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-xl text-center hover:border-accent-pink hover:scale-[1.02] transition-all"
-                  aria-label="Zone 1: Tool Benches and Heavy Machinery. Click to view barriers."
-                >
-                  <span className="text-2xl" aria-hidden="true">🛠️</span>
-                  <span className="font-bold text-xs mt-2 dark:text-white">Zone 1: Benches & Machinery</span>
-                  <span className="text-[10px] text-zinc-400 mt-1">Click to analyze barrier</span>
-                </button>
+            <div className="space-y-8">
+              {/* PDF Document Embed */}
+              <div className="space-y-2">
+                <h3 className="text-sm font-bold text-zinc-800 dark:text-zinc-200">
+                  Research Document: Purdue University J-PEER Archive
+                </h3>
+                <div className="overflow-hidden rounded-2xl border border-zinc-200 dark:border-zinc-800 h-[500px] w-full bg-white">
+                  <iframe
+                    src="https://docs.lib.purdue.edu/cgi/viewcontent.cgi?article=1099&context=jpeer"
+                    className="w-full h-full"
+                    title="Purdue J-PEER Research PDF"
+                    allow="autoplay"
+                  />
+                </div>
+                {/* PDF Specific Citation */}
+                <div className="mt-2 rounded-xl bg-zinc-50 p-4 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
+                  <p className="text-[10px] text-zinc-400 italic">
+                    <strong>Source Framework:</strong> Analysis of digital tools, community infrastructures, and student-centered growth spaces retrieved from: Martin, L. (2015). The Promise of the Maker Movement for Education. <em>Journal of Pre-College Engineering Education Research (J-PEER)</em>, 5(1), Article 4. Available at: <a href="https://docs.lib.purdue.edu/cgi/viewcontent.cgi?article=1099&context=jpeer" target="_blank" rel="noopener noreferrer" className="text-accent-pink underline text-xs break-all">https://docs.lib.purdue.edu/cgi/viewcontent.cgi?article=1099&context=jpeer</a>
+                  </p>
+                </div>
+              </div>
 
-                {/* Zone B */}
-                <button
-                  onClick={() => alert("Barrier 2: Standard software (CAD, slicing software) is heavily visual and lacks keyboard navigation pathways or alternative text setups for blind/low-vision coders.")}
-                  className="flex flex-col items-center justify-center p-6 bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-xl text-center hover:border-accent-pink hover:scale-[1.02] transition-all"
-                  aria-label="Zone 2: CAD Software & Computing. Click to view barriers."
-                >
-                  <span className="text-2xl" aria-hidden="true">💻</span>
-                  <span className="font-bold text-xs mt-2 dark:text-white">Zone 2: Software Design CAD</span>
-                  <span className="text-[10px] text-zinc-400 mt-1">Click to analyze barrier</span>
-                </button>
+              {/* YouTube Video Embed */}
+              <div className="space-y-2">
+                <h3 className="text-sm font-bold text-zinc-800 dark:text-zinc-200">
+                  Supplementary Lab Media Panel
+                </h3>
+                <div className="relative w-full overflow-hidden rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-black aspect-video">
+                  <iframe
+                    className="absolute top-0 left-0 w-full h-full"
+                    src="https://www.youtube.com/embed/smuPbBX0ljw"
+                    title="Supplementary Video Player"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowFullScreen
+                  />
+                </div>
+                {/* Video Specific Citation */}
+                <div className="mt-2 rounded-xl bg-zinc-50 p-4 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
+                  <p className="text-[10px] text-zinc-400 italic">
+                    <strong>Media Link:</strong> Instructional panel regarding design and accessibility options inside collaborative frameworks. Watch at: <a href="https://www.youtube.com/watch?v=smuPbBX0ljw" target="_blank" rel="noopener noreferrer" className="text-accent-pink underline text-xs break-all">https://www.youtube.com/watch?v=smuPbBX0ljw</a>
+                  </p>
+                </div>
+              </div>
 
-                {/* Zone C */}
-                <button
-                  onClick={() => alert("Barrier 3: Loud CNC mills, solder-fume hazards, and dynamic setups can create sensory overload or chemical sensitivities without clear zones or communication tools.")}
-                  className="flex flex-col items-center justify-center p-6 bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-xl text-center hover:border-accent-pink hover:scale-[1.02] transition-all"
-                  aria-label="Zone 3: Environment & Social Climate. Click to view barriers."
-                >
-                  <span className="text-2xl" aria-hidden="true">📣</span>
-                  <span className="font-bold text-xs mt-2 dark:text-white">Zone 3: Sensory & Social Climate</span>
-                  <span className="text-[10px] text-zinc-400 mt-1">Click to analyze barrier</span>
-                </button>
+              {/* TED Video Embed */}
+              <div className="space-y-2">
+                <h3 className="text-sm font-bold text-zinc-800 dark:text-zinc-200">
+                  Keynote Media: Stella Young TED Talk
+                </h3>
+                <div className="relative w-full overflow-hidden rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-black aspect-video">
+                  <iframe
+                    className="absolute top-0 left-0 w-full h-full"
+                    src="https://www.ted.com/talks/subtitles/id/2043/lang/en"
+                    title="Stella Young TED Video Player"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowFullScreen
+                  />
+                </div>
+                {/* TED Specific Citation */}
+                <div className="mt-2 rounded-xl bg-zinc-50 p-4 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
+                  <p className="text-[10px] text-zinc-400 italic">
+                    <strong>Media Link:</strong> Structural critique of objectification and physical design infrastructure models. Watch directly at: <a href="https://www.ted.com/talks/stella_young_i_m_not_your_inspiration_thank_you_very_much" target="_blank" rel="noopener noreferrer" className="text-accent-pink underline text-xs break-all">https://www.ted.com/talks/stella_young_i_m_not_your_inspiration_thank_you_very_much</a>
+                  </p>
+                </div>
               </div>
             </div>
           </section>
 
-          {/* Section 3: Interactive Self Check */}
+
+          {/* Section 2: Interactive Quiz */}
           <section className="space-y-6" aria-labelledby="sec-quiz">
             <div className="rounded-2xl border border-rose-100 bg-rose-50/20 p-8 dark:border-rose-950/20 dark:bg-rose-950/5">
               <h2 id="sec-quiz" className="text-xl font-bold text-zinc-950 dark:text-white">
-                Self-Check: Revaluating Making
+                Self-Check: Challenging Reductive Access Frameworks
               </h2>
               <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
-                Test your understanding of the readings.
+                Test your tracking of multi-dimensional design needs before executing your space audit.
               </p>
 
               <fieldset className="mt-6 space-y-4">
                 <legend className="text-xs font-bold text-zinc-700 dark:text-zinc-300">
-                  According to Debbie Chachra, what is a primary limitation of identifying solely as a "maker"?
+                  Based on the Disability Wisdom framework, why is partitioning a student&apos;s access through using a simple, one-dimensional linear line harmful?
                 </legend>
 
                 <div className="space-y-2">
                   {[
-                    "Making doesn't use enough high-tech computer manufacturing.",
-                    "It requires too much training for simple assembly tools.",
-                    "It values construction/extraction above necessary maintenance and care work.",
-                    "It forces people to buy expensive commercial software licenses."
+                    "It interferes with processing parameters inside open-source microcontroller platforms.",
+                    "It oversimplifies distinct functional profiles, creating an artificial justification for institutions to gatekeep and deny necessary assistive configurations.",
+                    "It causes rapid prototyping tools to drop in commercial market value.",
+                    "It forces engineering lab instructors to revert back to post-Apollo theoretical math frameworks."
                   ].map((answer, index) => (
                     <label
                       key={index}
@@ -234,14 +300,16 @@ export default function SituatingMaking() {
 
                 <div className="flex gap-4 pt-2">
                   <button
+                    type="button"
                     onClick={handleQuizSubmit}
-                    disabled={quizSubmitted && selectedAnswer === 2}
+                    disabled={quizSubmitted && selectedAnswer === 1}
                     className="rounded-xl bg-zinc-900 px-5 py-2.5 text-xs font-semibold text-white hover:bg-accent-pink transition-colors disabled:opacity-50 dark:bg-purple-900 dark:hover:bg-accent-pink"
                   >
                     Submit Answer
                   </button>
                   {quizSubmitted && (
                     <button
+                      type="button"
                       onClick={() => {
                         setSelectedAnswer(null);
                         setQuizSubmitted(false);
@@ -257,7 +325,7 @@ export default function SituatingMaking() {
                 {quizFeedback && (
                   <p 
                     className={`mt-4 rounded-lg p-3 text-xs font-medium leading-relaxed ${
-                      selectedAnswer === 2 
+                      selectedAnswer === 1 
                         ? "bg-green-50 text-green-700 dark:bg-green-950/20 dark:text-green-400" 
                         : "bg-amber-50 text-amber-700 dark:bg-amber-950/20 dark:text-amber-400"
                     }`}
@@ -268,28 +336,35 @@ export default function SituatingMaking() {
                 )}
               </fieldset>
             </div>
+
+            {/* Section-Specific Citation */}
+            <div className="rounded-xl bg-zinc-50 p-4 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
+              <p className="text-[10px] text-zinc-400 italic">
+                <strong>Source:</strong> Diagnostic gatekeeping and spectrum critique parameters mapped directly from: Disability Wisdom Consulting. (2019). Available at: <a href="https://www.disabilitywisdom.com/2019/11/22/is-disability-a-spectrum/" target="_blank" rel="noopener noreferrer" className="text-accent-pink underline">https://www.disabilitywisdom.com/2019/11/22/is-disability-a-spectrum/</a>
+              </p>
+            </div>
           </section>
 
           {/* Section 4: The Core Assumption Audit */}
           <section className="space-y-6" aria-labelledby="sec-audit">
             <h2 id="sec-audit" className="text-2xl font-bold text-zinc-950 dark:text-white">
-              3. Audit Your Assumption
+              2. Document Your Workplace Audit
             </h2>
             <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed text-sm">
-              Use this workspace to document your initial understanding, critique it with the arguments from Chachra and Hamraie, and write an audited revision.
+              Use this workspace to document your initial understanding, critique it using the multi-variate disability concepts analyzed above, and write an audited spatial design strategy.
             </p>
 
             <form onSubmit={handleAuditSubmit} className="space-y-6 rounded-2xl border border-zinc-100 bg-white p-6 shadow-md dark:border-purple-950/25 dark:bg-zinc-900">
               <div className="space-y-2">
                 <label htmlFor="baseline-input" className="block text-xs font-bold text-zinc-700 dark:text-zinc-300">
-                  Step 1: Baseline Assumption (What did you originally assume about who makerspaces are open to?)
+                  Step 1: Baseline Assumption
                 </label>
                 <textarea
                   id="baseline-input"
                   rows={3}
                   value={initialAssumption}
                   onChange={(e) => setInitialAssumption(e.target.value)}
-                  placeholder="e.g., I assumed makerspaces are democratizing because anyone can walk in and use 3D printers."
+                  placeholder="e.g., I originally assumed that because academic makerspaces lower equipment costs, they inherently flatten out historical design exclusions and ensure uniform accessibility for all student demographics."
                   className="w-full rounded-xl border border-zinc-200 p-3 text-xs bg-zinc-50 dark:bg-zinc-800 dark:border-zinc-700 dark:text-white focus:outline-none focus:ring-2 focus:ring-accent-pink"
                   required
                 />
@@ -297,14 +372,14 @@ export default function SituatingMaking() {
 
               <div className="space-y-2">
                 <label htmlFor="revision-input" className="block text-xs font-bold text-zinc-700 dark:text-zinc-300">
-                  Step 2: Revised Assumption (How does Chachra's critique of the 'maker' label shift your perspective?)
+                  Step 2: Revised Assumption
                 </label>
                 <textarea
                   id="revision-input"
                   rows={3}
                   value={revisedAssumption}
                   onChange={(e) => setRevisedAssumption(e.target.value)}
-                  placeholder="e.g., Makerspaces inherit societal bias. True accessibility requires valuing maintenance and care work, rather than just physical fabrication."
+                  placeholder="e.g., Disability is a complex, multi-dimensional experience rather than a basic scale. True accessibility means building flexible tool layouts that address specific functional needs instead of applying generalized labels."
                   className="w-full rounded-xl border border-zinc-200 p-3 text-xs bg-zinc-50 dark:bg-zinc-800 dark:border-zinc-700 dark:text-white focus:outline-none focus:ring-2 focus:ring-accent-pink"
                   required
                 />
@@ -321,7 +396,7 @@ export default function SituatingMaking() {
                 <div className="mt-4 rounded-xl bg-green-50 p-4 border border-green-200 dark:bg-green-950/20 dark:border-green-900/50 text-xs text-green-800 dark:text-green-400" role="alert">
                   <h4 className="font-bold mb-1">✅ Audit Logged for LRN_SCI 309!</h4>
                   <p className="leading-relaxed">
-                    By contrasting physical construction with care work, you are auditing the core values of making cultures. Think about how this alters the way you would design a physical workspace nationally or globally.
+                    By contrasting structural lab architectures with non-linear support dimensions, you are auditing the baseline requirements for inclusive design spaces.
                   </p>
                   <div className="mt-3 flex gap-2">
                     <button
@@ -346,6 +421,13 @@ export default function SituatingMaking() {
                 </div>
               )}
             </form>
+
+            {/* Section-Specific Citation */}
+            <div className="rounded-xl bg-zinc-50 p-4 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
+              <p className="text-[10px] text-zinc-400 italic">
+                <strong>Source:</strong> Reflective matrix compiled from systemic learning variables detailed in Martin (2015) <em>J-PEER</em> and diagnostic classification challenges analyzed by Disability Wisdom Consulting (2019) along with systemic models evaluated by Young (2014).
+              </p>
+            </div>
           </section>
 
           {/* Module Navigators */}
