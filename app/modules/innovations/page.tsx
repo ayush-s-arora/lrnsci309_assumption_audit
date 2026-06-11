@@ -49,7 +49,7 @@ export default function Innovations() {
     setIsLoading(true);
 
     try {
-      const context = "Focuses on innovations in accessible making, specifically co-design ethics and practices (Mankoff et al. 2010), tactile and multisensory making, participatory design loops (Hartman et al. 2020), and centering the disabled user as an active partner.";
+      const context = "This module focuses on innovations in accessible making through Hamraie and Fritsch's Crip Technoscience Manifesto, Bar-El et al.'s Tangicraft demo paper, and Kat Holmes's Mismatch. Emphasize disabled people as makers and design experts, multimodal/tactile access, co-design, and identifying mismatches between people and designed systems.";
       const feedback = await generateFeedback(
         "Module 3: Innovations in Accessible Making",
         initialAssumption,
@@ -57,8 +57,8 @@ export default function Innovations() {
         context
       );
       setAiFeedback(feedback);
-    } catch (err: any) {
-      setApiError(err?.message || "Failed to generate AI feedback.");
+    } catch (err: unknown) {
+      setApiError(err instanceof Error ? err.message : "Failed to generate AI feedback.");
     } finally {
       setIsLoading(false);
     }
@@ -474,7 +474,7 @@ export default function Innovations() {
                       key={index}
                       className={`flex items-start gap-3 rounded-xl border p-4 cursor-pointer transition-all ${selectedAnswer === index
                           ? "border-accent-amber bg-amber-50/50 dark:bg-amber-950/20"
-                          : "border-zinc-150 bg-white dark:border-zinc-800 dark:bg-zinc-900 hover:bg-zinc-50 dark:hover:bg-zinc-800/50"
+                          : "border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900 hover:bg-zinc-50 dark:hover:bg-zinc-800/50"
                         }`}
                     >
                       <input
@@ -587,13 +587,6 @@ export default function Innovations() {
                 />
               </div>
 
-              {/*
-                Future LLM call:
-                This is the best place to generate reflection feedback.
-                The LLM could check whether the student's revised assumption is specific,
-                connected to course content, and usable as a future design principle.
-              */}
-
               <button
                 type="submit"
                 disabled={isLoading}
@@ -633,7 +626,7 @@ export default function Innovations() {
                   {aiFeedback && (
                     <div className="border-t border-green-200 pt-3 dark:border-green-900/50">
                       <h5 className="font-extrabold text-accent-amber uppercase tracking-wider text-[10px] mb-1">🤖 AI Tutor Insight:</h5>
-                      <p className="leading-relaxed whitespace-pre-wrap text-zinc-750 dark:text-zinc-300 bg-white/70 p-3 rounded-lg dark:bg-zinc-900/60">{aiFeedback}</p>
+                      <p className="leading-relaxed whitespace-pre-wrap text-zinc-700 dark:text-zinc-300 bg-white/70 p-3 rounded-lg dark:bg-zinc-900/60">{aiFeedback}</p>
                     </div>
                   )}
 
@@ -667,7 +660,7 @@ export default function Innovations() {
             {/* Section-Specific Citation */}
               <div className="rounded-xl bg-zinc-50 p-4 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
                 <p className="text-[10px] text-zinc-400 italic">
-                  <strong>Source:</strong> Holmes, Kat. <em>Mismatch: How Inclusion Shapes Design</em>. MIT Press, 2018. This audit activity draws on Holmes's framing of exclusion as a mismatch between people and designed systems.
+                  <strong>Source:</strong> Holmes, Kat. <em>Mismatch: How Inclusion Shapes Design</em>. MIT Press, 2018. This audit activity draws on Holmes&apos;s framing of exclusion as a mismatch between people and designed systems.
                 </p>
               </div>
           </section>
