@@ -77,7 +77,7 @@ export default function SituatingMaking() {
     <div className="relative min-h-screen pb-24 bg-dot-pattern">
       {/* Scroll Progress Bar */}
       <div 
-        className="fixed top-[60px] left-0 h-1.5 bg-accent-pink z-50 transition-all duration-100" 
+        className="fixed top-[60px] left-0 h-1.5 bg-accent-pink z-30 transition-all duration-100" 
         style={{ width: `${scrollProgress}%` }}
         aria-hidden="true"
       />
