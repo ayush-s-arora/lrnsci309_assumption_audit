@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useAccessibility } from "./AccessibilityProvider";
@@ -17,6 +17,31 @@ export const Header: React.FC = () => {
 
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [dropdownOpen, setDropdownOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+        setDropdownOpen(false);
+      }
+    };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setDropdownOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, []);
+
+  useEffect(() => {
+    setDropdownOpen(false);
+  }, [pathname]);
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-purple-100 bg-white/80 backdrop-blur-md dark:border-purple-950/40 dark:bg-zinc-950/80 transition-colors duration-300">
@@ -61,15 +86,19 @@ export const Header: React.FC = () => {
             >
               Home
             </Link>
-            <div className="relative group">
+            <div
+              className="relative"
+              ref={dropdownRef}
+            >
               <button
-                className="flex items-center gap-1 px-3 py-1.5 rounded-full text-zinc-600 hover:text-nu-purple dark:text-zinc-300 dark:hover:text-purple-400"
-                aria-expanded="false"
+                onClick={() => setDropdownOpen(!dropdownOpen)}
+                className="flex items-center gap-1 px-3 py-1.5 rounded-full text-zinc-600 hover:text-nu-purple dark:text-zinc-300 dark:hover:text-purple-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-400"
+                aria-expanded={dropdownOpen}
                 aria-haspopup="true"
               >
                 Modules
                 <svg
-                  className="h-4 w-4"
+                  className={`h-4 w-4 transition-transform duration-200 ${dropdownOpen ? "rotate-180" : ""}`}
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
@@ -84,21 +113,30 @@ export const Header: React.FC = () => {
                 </svg>
               </button>
               {/* Dropdown menu */}
-              <div className="absolute right-0 top-full mt-1 w-64 origin-top-right rounded-xl border border-zinc-100 bg-white p-2 shadow-lg ring-1 ring-black/5 dark:border-zinc-800 dark:bg-zinc-900 hidden group-hover:block focus-within:block">
+              <div
+                className={`absolute right-0 top-full mt-1 w-64 origin-top-right rounded-xl border border-zinc-100 bg-white p-2 shadow-lg ring-1 ring-black/5 dark:border-zinc-800 dark:bg-zinc-900 transition-all duration-200 ${
+                  dropdownOpen
+                    ? "opacity-100 translate-y-0 pointer-events-auto block"
+                    : "opacity-0 -translate-y-1 pointer-events-none hidden"
+                }`}
+              >
                 <Link
                   href="/modules/situating-making"
+                  onClick={() => setDropdownOpen(false)}
                   className="block rounded-lg px-3 py-2 text-xs font-semibold text-zinc-700 hover:bg-purple-50 hover:text-nu-purple dark:text-zinc-300 dark:hover:bg-zinc-800"
                 >
                   1. Situating Making & Disability
                 </Link>
                 <Link
                   href="/modules/opportunities-challenges"
+                  onClick={() => setDropdownOpen(false)}
                   className="block rounded-lg px-3 py-2 mt-1 text-xs font-semibold text-zinc-700 hover:bg-purple-50 hover:text-nu-purple dark:text-zinc-300 dark:hover:bg-zinc-800"
                 >
                   2. Assistive Tech & Making
                 </Link>
                 <Link
                   href="/modules/innovations"
+                  onClick={() => setDropdownOpen(false)}
                   className="block rounded-lg px-3 py-2 mt-1 text-xs font-semibold text-zinc-700 hover:bg-purple-50 hover:text-nu-purple dark:text-zinc-300 dark:hover:bg-zinc-800"
                 >
                   3. Innovations in Accessible Making

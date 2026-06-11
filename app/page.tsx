@@ -1,10 +1,36 @@
 "use client";
 
-import React, { useRef } from "react";
+import React, { useRef, useState } from "react";
 import Link from "next/link";
+import { generateDemoCritique, exportToMarkdown } from "./utils/gemini";
 
 export default function Home() {
   const modulesRef = useRef<HTMLDivElement>(null);
+  
+  // Demo states
+  const [demoInput, setDemoInput] = useState("");
+  const [feedback, setFeedback] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState("");
+
+  const handleDemoAudit = async () => {
+    if (!demoInput.trim()) {
+      alert("Please enter a belief to audit.");
+      return;
+    }
+    setError("");
+    setFeedback("");
+    setIsLoading(true);
+
+    try {
+      const critique = await generateDemoCritique(demoInput);
+      setFeedback(critique);
+    } catch (err: any) {
+      setError(err?.message || "Failed to generate feedback.");
+    } finally {
+      setIsLoading(false);
+    }
+  };
 
   const scrollToModules = () => {
     if (modulesRef.current) {
@@ -250,21 +276,71 @@ export default function Home() {
                 Try it out now!
               </h4>
               <div className="space-y-3">
-                <label htmlFor="demo-input" className="block text-xs font-bold text-zinc-600 dark:text-zinc-400">
-                  Write a belief about makerspaces (e.g. "Makerspaces are accessible to anyone"):
-                </label>
-                <input
-                  id="demo-input"
-                  type="text"
-                  placeholder="e.g. Makerspaces are automatically open to everyone."
-                  className="w-full rounded-xl border border-zinc-200 p-3 text-xs bg-zinc-50 dark:bg-zinc-800 dark:border-zinc-700 dark:text-white focus:outline-none focus:ring-2 focus:ring-nu-purple"
-                />
+                <div>
+                  <label htmlFor="demo-input" className="block text-xs font-bold text-zinc-600 dark:text-zinc-400 mb-1">
+                    Write a belief about makerspaces (e.g. "Makerspaces are accessible to anyone"):
+                  </label>
+                  <input
+                    id="demo-input"
+                    type="text"
+                    placeholder="e.g. Makerspaces are automatically open to everyone."
+                    value={demoInput}
+                    onChange={(e) => setDemoInput(e.target.value)}
+                    className="w-full rounded-xl border border-zinc-200 p-3 text-xs bg-zinc-50 dark:bg-zinc-800 dark:border-zinc-700 dark:text-white focus:outline-none focus:ring-2 focus:ring-nu-purple"
+                  />
+                </div>
+
                 <button
-                  onClick={() => alert("Great first step! Inside the modules, we will test this assumption against scholarly readings (like Hamraie, Buehler, or Chachra) and audit it. Dive in above!")}
-                  className="w-full rounded-xl bg-nu-purple py-3 text-xs font-bold text-white hover:bg-nu-purple-dark focus:outline-none focus:ring-2 focus:ring-accent-amber transition-colors"
+                  type="button"
+                  onClick={handleDemoAudit}
+                  disabled={isLoading}
+                  className="w-full rounded-xl bg-nu-purple py-3 text-xs font-bold text-white hover:bg-nu-purple-dark focus:outline-none focus:ring-2 focus:ring-accent-amber transition-colors disabled:opacity-50"
                 >
-                  Start Demo Audit
+                  {isLoading ? "Auditing belief..." : "Start Demo Audit"}
                 </button>
+
+                {isLoading && (
+                  <div className="flex items-center justify-center py-2 gap-2 text-xs font-semibold text-nu-purple dark:text-purple-400" role="status" aria-live="polite">
+                    <svg className="animate-spin h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                      <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+                      <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
+                    </svg>
+                    AI is auditing your assumption...
+                  </div>
+                )}
+
+                {error && (
+                  <p className="text-xs text-red-600 dark:text-red-400 font-semibold bg-red-50 dark:bg-red-950/20 p-3 rounded-xl border border-red-200 dark:border-red-900/40">
+                    ⚠️ {error}
+                  </p>
+                )}
+
+                {feedback && (
+                  <div className="mt-4 rounded-xl bg-purple-50/60 p-4 border border-purple-100 dark:bg-purple-950/10 dark:border-purple-900/40 text-xs text-zinc-750 dark:text-zinc-300 transition-all">
+                    <h5 className="font-extrabold text-nu-purple dark:text-purple-400 mb-1">🔍 Audited Insight:</h5>
+                    <p className="leading-relaxed whitespace-pre-wrap">{feedback}</p>
+                    <div className="mt-3 flex gap-2">
+                      <button
+                        type="button"
+                        onClick={() => exportToMarkdown("Demo-Audit", demoInput, "", feedback)}
+                        className="px-3 py-1.5 bg-white border border-purple-200 text-nu-purple dark:bg-zinc-800 dark:border-zinc-700 dark:text-purple-300 rounded font-bold hover:bg-purple-50 text-[10px]"
+                      >
+                        Export Demo Audit (.md)
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setDemoInput("");
+                          setFeedback("");
+                          setError("");
+                        }}
+                        className="text-[10px] text-zinc-500 hover:text-nu-purple underline ml-auto"
+                      >
+                        Clear
+                      </button>
+                    </div>
+                  </div>
+                )}
               </div>
             </div>
           </div>

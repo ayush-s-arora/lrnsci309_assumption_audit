@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
+import { generateFeedback, exportToMarkdown } from "../../utils/gemini";
 
 export default function SituatingMaking() {
   const [scrollProgress, setScrollProgress] = useState(0);
@@ -10,6 +11,11 @@ export default function SituatingMaking() {
   const [initialAssumption, setInitialAssumption] = useState("");
   const [revisedAssumption, setRevisedAssumption] = useState("");
   const [isAudited, setIsAudited] = useState(false);
+
+  // AI State
+  const [aiFeedback, setAiFeedback] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
+  const [apiError, setApiError] = useState("");
 
   // Self Check Quiz State
   const [selectedAnswer, setSelectedAnswer] = useState<number | null>(null);
@@ -27,13 +33,31 @@ export default function SituatingMaking() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const handleAuditSubmit = (e: React.FormEvent) => {
+  const handleAuditSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!initialAssumption || !revisedAssumption) {
       alert("Please fill in both the baseline and revised assumptions to complete your audit.");
       return;
     }
     setIsAudited(true);
+    setApiError("");
+    setAiFeedback("");
+    setIsLoading(true);
+
+    try {
+      const context = "Focuses on deconstructing medical label paradigms vs the social/political model, Stella Young's critique of inspiration porn, and the linear spectrum fallacy vs multi-dimensional capabilities.";
+      const feedback = await generateFeedback(
+        "Module 1: Situating Making, Accessibility, and Disability",
+        initialAssumption,
+        revisedAssumption,
+        context
+      );
+      setAiFeedback(feedback);
+    } catch (err: any) {
+      setApiError(err?.message || "Failed to generate AI feedback.");
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   const handleQuizSubmit = () => {
@@ -167,7 +191,7 @@ export default function SituatingMaking() {
                 {/* Section-Specific Citation */}
                 <div className="mt-3 border-t border-zinc-200 pt-2 dark:border-zinc-700">
                   <p className="text-[10px] text-zinc-400 italic">
-                    <strong>Source:</strong> Young, S. (2014). I&apos;m not your inspiration, thank you very much. <em>TEDxSydney</em>. Available at: <a href="https://www.ted.com/talks/stella_young_i_m_not_your_inspiration_thank_you_very_much" target="_blank" rel="noopener noreferrer" className="text-accent-pink underline">https://www.ted.com/talks/stella_young_i_m_not_your_inspiration_thank_you_very_much</a>
+                    <strong>Source:</strong> Young, S. (2014). I&apos;m not your inspiration, thank you very much. <em>TEDxSydney</em>. Available at: <a href="https://www.youtube.com/watch?v=8K9Gg164Bsw" target="_blank" rel="noopener noreferrer" className="text-accent-pink underline">https://www.youtube.com/watch?v=8K9Gg164Bsw</a>
                   </p>
                 </div>
               </div>
@@ -235,7 +259,7 @@ export default function SituatingMaking() {
                 <div className="relative w-full overflow-hidden rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-black aspect-video">
                   <iframe
                     className="absolute top-0 left-0 w-full h-full"
-                    src="https://www.ted.com/talks/subtitles/id/2043/lang/en"
+                    src="https://www.youtube.com/embed/8K9Gg164Bsw"
                     title="Stella Young TED Video Player"
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                     allowFullScreen
@@ -244,7 +268,7 @@ export default function SituatingMaking() {
                 {/* TED Specific Citation */}
                 <div className="mt-2 rounded-xl bg-zinc-50 p-4 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
                   <p className="text-[10px] text-zinc-400 italic">
-                    <strong>Media Link:</strong> Structural critique of objectification and physical design infrastructure models. Watch directly at: <a href="https://www.ted.com/talks/stella_young_i_m_not_your_inspiration_thank_you_very_much" target="_blank" rel="noopener noreferrer" className="text-accent-pink underline text-xs break-all">https://www.ted.com/talks/stella_young_i_m_not_your_inspiration_thank_you_very_much</a>
+                    <strong>Media Link:</strong> Structural critique of objectification and physical design infrastructure models. Watch directly at: <a href="https://www.youtube.com/watch?v=8K9Gg164Bsw" target="_blank" rel="noopener noreferrer" className="text-accent-pink underline text-xs break-all">https://www.ted.com/talks/stella_young_i_m_not_your_inspiration_thank_you_very_much</a>
                   </p>
                 </div>
               </div>
@@ -355,6 +379,7 @@ export default function SituatingMaking() {
             </p>
 
             <form onSubmit={handleAuditSubmit} className="space-y-6 rounded-2xl border border-zinc-100 bg-white p-6 shadow-md dark:border-purple-950/25 dark:bg-zinc-900">
+
               <div className="space-y-2">
                 <label htmlFor="baseline-input" className="block text-xs font-bold text-zinc-700 dark:text-zinc-300">
                   Step 1: Baseline Assumption
@@ -387,30 +412,60 @@ export default function SituatingMaking() {
 
               <button
                 type="submit"
-                className="w-full rounded-xl bg-accent-pink py-3 text-xs font-bold text-white hover:bg-rose-600 transition-colors focus-visible:outline focus-visible:outline-3 focus-visible:outline-amber-400"
+                disabled={isLoading}
+                className="w-full rounded-xl bg-accent-pink py-3 text-xs font-bold text-white hover:bg-rose-600 transition-colors focus-visible:outline focus-visible:outline-3 focus-visible:outline-amber-400 disabled:opacity-50"
               >
-                Submit Assumption Audit
+                {isLoading ? "Generating Critique..." : "Submit Assumption Audit"}
               </button>
 
+              {isLoading && (
+                <div className="flex items-center justify-center py-2 gap-2 text-xs font-semibold text-accent-pink" role="status" aria-live="polite">
+                  <svg className="animate-spin h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+                    <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
+                  </svg>
+                  Contacting Gemini API for academic audit feedback...
+                </div>
+              )}
+
+              {apiError && (
+                <div className="rounded-xl bg-red-50 p-4 border border-red-200 dark:bg-red-950/20 dark:border-red-900/50 text-xs text-red-800 dark:text-red-400" role="alert">
+                  <h4 className="font-bold mb-1">⚠️ Feedback Error</h4>
+                  <p className="leading-relaxed">{apiError}</p>
+                </div>
+              )}
+
               {isAudited && (
-                <div className="mt-4 rounded-xl bg-green-50 p-4 border border-green-200 dark:bg-green-950/20 dark:border-green-900/50 text-xs text-green-800 dark:text-green-400" role="alert">
-                  <h4 className="font-bold mb-1">✅ Audit Logged for LRN_SCI 309!</h4>
-                  <p className="leading-relaxed">
-                    By contrasting structural lab architectures with non-linear support dimensions, you are auditing the baseline requirements for inclusive design spaces.
-                  </p>
+                <div className="mt-4 rounded-xl bg-green-50 p-4 border border-green-200 dark:bg-green-950/20 dark:border-green-900/50 text-xs text-green-800 dark:text-green-400 space-y-3" role="alert">
+                  <div>
+                    <h4 className="font-bold mb-1">✅ Audit Logged for LRN_SCI 309!</h4>
+                    <p className="leading-relaxed">
+                      By contrasting structural lab architectures with non-linear support dimensions, you are auditing the baseline requirements for inclusive design spaces.
+                    </p>
+                  </div>
+
+                  {aiFeedback && (
+                    <div className="border-t border-green-200 pt-3 dark:border-green-900/50">
+                      <h5 className="font-extrabold text-accent-pink uppercase tracking-wider text-[10px] mb-1">🤖 AI Tutor Insight:</h5>
+                      <p className="leading-relaxed whitespace-pre-wrap text-zinc-750 dark:text-zinc-300 bg-white/70 p-3 rounded-lg dark:bg-zinc-900/60">{aiFeedback}</p>
+                    </div>
+                  )}
+
                   <div className="mt-3 flex gap-2">
                     <button
                       type="button"
-                      onClick={() => alert(`Saved data:\nBaseline: ${initialAssumption}\nRevised: ${revisedAssumption}`)}
+                      onClick={() => exportToMarkdown("Module 1: Situating Making, Accessibility, and Disability", initialAssumption, revisedAssumption, aiFeedback)}
                       className="px-3 py-1.5 bg-white border border-green-300 text-green-800 dark:bg-zinc-800 dark:text-green-300 rounded font-bold hover:bg-green-100"
                     >
-                      Export Reflection
+                      Export Reflection (.md)
                     </button>
                     <button
                       type="button"
                       onClick={() => {
                         setInitialAssumption("");
                         setRevisedAssumption("");
+                        setAiFeedback("");
+                        setApiError("");
                         setIsAudited(false);
                       }}
                       className="px-3 py-1.5 bg-transparent text-green-700 dark:text-green-400 underline hover:text-green-900"

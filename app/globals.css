@@ -204,3 +204,13 @@ textarea:focus-visible {
   --background: #0f0a19;
   --foreground: #f4effa;
 }
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+}

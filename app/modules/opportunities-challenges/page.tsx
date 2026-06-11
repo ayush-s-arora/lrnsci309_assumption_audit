@@ -2,6 +2,8 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
+import { generateFeedback, exportToMarkdown } from "../../utils/gemini";
+
 export default function OpportunitiesChallenges() {
   const [scrollProgress, setScrollProgress] = useState(0);
 
@@ -9,6 +11,11 @@ export default function OpportunitiesChallenges() {
   const [initialAssumption, setInitialAssumption] = useState("");
   const [revisedAssumption, setRevisedAssumption] = useState("");
   const [isAudited, setIsAudited] = useState(false);
+
+  // AI State
+  const [aiFeedback, setAiFeedback] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
+  const [apiError, setApiError] = useState("");
 
   // Self Check Quiz State
   const [selectedAnswer, setSelectedAnswer] = useState<number | null>(null);
@@ -29,13 +36,31 @@ export default function OpportunitiesChallenges() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const handleAuditSubmit = (e: React.FormEvent) => {
+  const handleAuditSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!initialAssumption || !revisedAssumption) {
       alert("Please fill in both baseline and revised assumptions to complete your audit.");
       return;
     }
     setIsAudited(true);
+    setApiError("");
+    setAiFeedback("");
+    setIsLoading(true);
+
+    try {
+      const context = "Focuses on the opportunities and challenges of assistive tech, specifically the trade-off of 'easy to make but hard to use' in DIY settings (Buehler et al. 2015 study), fragility, user abandonment, co-design relational models vs transactional savior models, and Hurst's focus on side-by-side design.";
+      const feedback = await generateFeedback(
+        "Module 2: Assistive Tech, Accessibility, and Making",
+        initialAssumption,
+        revisedAssumption,
+        context
+      );
+      setAiFeedback(feedback);
+    } catch (err: any) {
+      setApiError(err?.message || "Failed to generate AI feedback.");
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   const handleQuizSubmit = () => {
@@ -333,30 +358,60 @@ export default function OpportunitiesChallenges() {
 
               <button
                 type="submit"
-                className="w-full rounded-xl bg-accent-cyan py-3 text-xs font-bold text-white hover:bg-cyan-600 transition-colors focus-visible:outline focus-visible:outline-3 focus-visible:outline-amber-400"
+                disabled={isLoading}
+                className="w-full rounded-xl bg-accent-cyan py-3 text-xs font-bold text-white hover:bg-cyan-600 transition-colors focus-visible:outline focus-visible:outline-3 focus-visible:outline-amber-400 disabled:opacity-50"
               >
-                Submit Assumption Audit
+                {isLoading ? "Generating Critique..." : "Submit Assumption Audit"}
               </button>
 
+              {isLoading && (
+                <div className="flex items-center justify-center py-2 gap-2 text-xs font-semibold text-accent-cyan" role="status" aria-live="polite">
+                  <svg className="animate-spin h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+                    <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
+                  </svg>
+                  Contacting Gemini API for academic audit feedback...
+                </div>
+              )}
+
+              {apiError && (
+                <div className="rounded-xl bg-red-50 p-4 border border-red-200 dark:bg-red-950/20 dark:border-red-900/50 text-xs text-red-800 dark:text-red-400" role="alert">
+                  <h4 className="font-bold mb-1">⚠️ Feedback Error</h4>
+                  <p className="leading-relaxed">{apiError}</p>
+                </div>
+              )}
+
               {isAudited && (
-                <div className="mt-4 rounded-xl bg-green-50 p-4 border border-green-200 dark:bg-green-950/20 dark:border-green-900/50 text-xs text-green-800 dark:text-green-400" role="alert">
-                  <h4 className="font-bold mb-1">✅ Audit Logged for LRN_SCI 309!</h4>
-                  <p className="leading-relaxed">
-                    By acknowledging that "easy to make does not mean easy to use," you move from a designer-centric savior mindset to a user-centric co-design model. Consider how this will shape your final design projects.
-                  </p>
+                <div className="mt-4 rounded-xl bg-green-50 p-4 border border-green-200 dark:bg-green-950/20 dark:border-green-900/50 text-xs text-green-800 dark:text-green-400 space-y-3" role="alert">
+                  <div>
+                    <h4 className="font-bold mb-1">✅ Audit Logged for LRN_SCI 309!</h4>
+                    <p className="leading-relaxed">
+                      By acknowledging that "easy to make does not mean easy to use," you move from a designer-centric savior mindset to a user-centric co-design model. Consider how this will shape your final design projects.
+                    </p>
+                  </div>
+
+                  {aiFeedback && (
+                    <div className="border-t border-green-200 pt-3 dark:border-green-900/50">
+                      <h5 className="font-extrabold text-accent-cyan uppercase tracking-wider text-[10px] mb-1">🤖 AI Tutor Insight:</h5>
+                      <p className="leading-relaxed whitespace-pre-wrap text-zinc-750 dark:text-zinc-300 bg-white/70 p-3 rounded-lg dark:bg-zinc-900/60">{aiFeedback}</p>
+                    </div>
+                  )}
+
                   <div className="mt-3 flex gap-2">
                     <button
                       type="button"
-                      onClick={() => alert(`Saved data:\nBaseline: ${initialAssumption}\nRevised: ${revisedAssumption}`)}
+                      onClick={() => exportToMarkdown("Module 2: Assistive Tech, Accessibility, and Making", initialAssumption, revisedAssumption, aiFeedback)}
                       className="px-3 py-1.5 bg-white border border-green-300 text-green-800 dark:bg-zinc-800 dark:text-green-300 rounded font-bold hover:bg-green-100"
                     >
-                      Export Reflection
+                      Export Reflection (.md)
                     </button>
                     <button
                       type="button"
                       onClick={() => {
                         setInitialAssumption("");
                         setRevisedAssumption("");
+                        setAiFeedback("");
+                        setApiError("");
                         setIsAudited(false);
                       }}
                       className="px-3 py-1.5 bg-transparent text-green-700 dark:text-green-400 underline hover:text-green-900"
